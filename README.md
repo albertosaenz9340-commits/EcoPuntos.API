@@ -199,40 +199,7 @@ Registro vía `POST /api/residuos`:
 ```
 Ejecución de `POST /api/residuos/5/analizar` para consultar, mediante IA, la recomendación estructurada (preparación, almacenamiento y disposición final) del aceite usado.
 
-### 2. Josué Daniel Castro Taborda — Desarrollador de Lógica de Negocio (Controllers)
-
-**Funciones:**
-- Desarrollo y prueba de los endpoints CRUD del recurso `Residuo`.
-- Validación de reglas de negocio en el registro de residuos, asegurando la correcta asociación con su `PuntoReciclajeId`.
-- Verificación de las respuestas HTTP (`200`, `201`, `400`) en los distintos escenarios de `ResiduosController`.
-
-**Archivos y líneas clave:**
-- `Controllers/ResiduosController.cs` — **líneas 25-118**, los 5 métodos CRUD (`GetResiduos`, `GetResiduo`, `CreateResiduo`, `UpdateResiduo`, `DeleteResiduo`). Fragmento representativo (líneas 56-79):
-  ```csharp
-  [HttpPost]
-  public async Task<ActionResult<ResiduoResponseDto>> CreateResiduo(ResiduoRequestDto dto)
-  {
-      var puntoExiste = await _context.PuntosReciclaje.AnyAsync(p => p.Id == dto.PuntoReciclajeId);
-      if (!puntoExiste) return BadRequest(new { mensaje = $"No existe un punto..." });
-      ...
-  }
-  ```
-- `DTOs/ResiduoDtos.cs` — **líneas 3-21**, clases `ResiduoResponseDto` y `ResiduoRequestDto`.
-
-**Demostración — Gestión de Residuos Electrónicos (RAEE)**
-
-Registro vía `POST /api/residuos`:
-```json
-{
-  "nombre": "Batería alcalina AA",
-  "categoria": "Electrónicos / Pilas",
-  "esReciclable": true,
-  "puntoReciclajeId": 2
-}
-```
-Ejecución de `POST /api/residuos/{id}/analizar` para consultar el protocolo de aislamiento de terminales y entrega en puntos de recolección de pilas.
-
-### 3. Jesus David García Mendoza — Desarrollador del Modelo de Datos y Persistencia
+### 2. Jesus David García Mendoza — Desarrollador del Modelo de Datos y Persistencia
 
 **Funciones:**
 - Diseño de las entidades `PuntoReciclaje` y `Residuo`, y de la relación 1:N entre ambas dentro de `AppDbContext.cs`.
@@ -273,7 +240,7 @@ Registro vía `POST /api/residuos`:
 ```
 Ejecución de `POST /api/residuos/{id}/analizar` para verificar las recomendaciones de higienización y separación de componentes metálicos.
 
-### 4. Gustavo Junior Barros Thalliens — Infraestructura, Validaciones y Control de Errores
+### 3. Gustavo Junior Barros Thalliens — Infraestructura, Validaciones y Control de Errores
 
 **Funciones:**
 - Desarrollo del controlador `PuntosReciclajeController.cs` (CRUD completo).
@@ -302,6 +269,39 @@ Registro de un nuevo punto de reciclaje vía `POST /api/puntosreciclaje`:
 ```
 - Validación de recurso no encontrado (`404`): `GET /api/residuos/999`.
 - Validación de clave foránea inválida (`400`): intento de creación de un residuo con un `puntoReciclajeId` no registrado.
+
+### 4. Josué Daniel Castro Taborda — Desarrollador de Lógica de Negocio (Controllers)
+
+**Funciones:**
+- Desarrollo y prueba de los endpoints CRUD del recurso `Residuo`.
+- Validación de reglas de negocio en el registro de residuos, asegurando la correcta asociación con su `PuntoReciclajeId`.
+- Verificación de las respuestas HTTP (`200`, `201`, `400`) en los distintos escenarios de `ResiduosController`.
+
+**Archivos y líneas clave:**
+- `Controllers/ResiduosController.cs` — **líneas 25-118**, los 5 métodos CRUD (`GetResiduos`, `GetResiduo`, `CreateResiduo`, `UpdateResiduo`, `DeleteResiduo`). Fragmento representativo (líneas 56-79):
+  ```csharp
+  [HttpPost]
+  public async Task<ActionResult<ResiduoResponseDto>> CreateResiduo(ResiduoRequestDto dto)
+  {
+      var puntoExiste = await _context.PuntosReciclaje.AnyAsync(p => p.Id == dto.PuntoReciclajeId);
+      if (!puntoExiste) return BadRequest(new { mensaje = $"No existe un punto..." });
+      ...
+  }
+  ```
+- `DTOs/ResiduoDtos.cs` — **líneas 3-21**, clases `ResiduoResponseDto` y `ResiduoRequestDto`.
+
+**Demostración — Gestión de Residuos Electrónicos (RAEE)**
+
+Registro vía `POST /api/residuos`:
+```json
+{
+  "nombre": "Batería alcalina AA",
+  "categoria": "Electrónicos / Pilas",
+  "esReciclable": true,
+  "puntoReciclajeId": 2
+}
+```
+Ejecución de `POST /api/residuos/{id}/analizar` para consultar el protocolo de aislamiento de terminales y entrega en puntos de recolección de pilas.
 
 ## Relación con el ODS 12
 
