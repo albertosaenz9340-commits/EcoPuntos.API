@@ -6,7 +6,7 @@ Web API en **.NET 8 / C#** que aborda el **ODS 12 (Producción y consumo respons
 
 - **Alberto Mario Saenz Molina**
 - **Josué Daniel Castro Taborda**
-- **Jesus David García Mendoza**
+- **Jesus David Garcia Mendoza**
 - **Gustavo Junior Barros Thalliens**
 
 ## Stack
