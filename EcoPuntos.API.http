@@ -1,0 +1,30 @@
+@baseUrl = http://localhost:5000/api
+
+### 1. Listar todos los residuos (con seed data)
+GET {{baseUrl}}/residuos
+
+### 2. Obtener un residuo por id
+GET {{baseUrl}}/residuos/1
+
+### 3. Crear un residuo nuevo
+POST {{baseUrl}}/residuos
+Content-Type: application/json
+
+{
+  "nombre": "Aceite de cocina quemado",
+  "categoria": "Peligroso",
+  "esReciclable": true,
+  "puntoReciclajeId": 1
+}
+
+### 4. Analizar un residuo con IA (Groq / llama-3.1-8b-instant)
+POST {{baseUrl}}/residuos/1/analizar
+
+### 5. Caso de error: residuo inexistente
+GET {{baseUrl}}/residuos/999
+
+### 6. Listar puntos de reciclaje
+GET {{baseUrl}}/puntosreciclaje
+
+### 7. Obtener un punto de reciclaje con sus residuos
+GET {{baseUrl}}/puntosreciclaje/1
