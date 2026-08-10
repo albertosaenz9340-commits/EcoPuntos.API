@@ -1,4 +1,4 @@
-🔗 [Ver video/demo](https://drive.google.com/file/d/14ET20eX-oARaBC5pVGqryqvIKOblxUfr/view?usp=sharing)
+🔗 https://drive.google.com/file/d/14ET20eX-oARaBC5pVGqryqvIKOblxUfr/view?usp=sharing
 
 # EcoPuntos.API
 
